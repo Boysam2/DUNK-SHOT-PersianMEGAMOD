@@ -17,6 +17,7 @@ on:
         type: string
   push:
     branches:
+      - "main"
       - "infra/github-actions-apk-builder"
     paths:
       - ".github/workflows/build-persian-apk.yml"
@@ -31,7 +32,36 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate-infrastructure:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Validate workflow YAML and required build stages
+        run: |
+          python -m pip install --quiet pyyaml
+          python - <<'PY'
+          from pathlib import Path
+          import yaml
+          path = Path(".github/workflows/build-persian-apk.yml")
+          data = yaml.safe_load(path.read_text(encoding="utf-8"))
+          if not isinstance(data, dict):
+              raise SystemExit("Workflow YAML must be a mapping")
+          # PyYAML's YAML 1.1 parser may interpret the key 'on' as boolean True.
+          triggers = data.get("on", data.get(True, {}))
+          if "workflow_dispatch" not in triggers:
+              raise SystemExit("workflow_dispatch trigger missing")
+          steps = [step.get("name", "") for job in data.get("jobs", {}).values() for step in job.get("steps", [])]
+          required = ["Checkout project", "Download source APK and patch ZIP", "Locate assets and apply verified PNG patch", "Align APK"]
+          missing = [name for name in required if name not in steps]
+          if missing:
+              raise SystemExit("Missing required build steps: " + ", ".join(missing))
+          print("PASS: YAML parses and manual APK build stages are present")
+          PY
+
   build:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
