@@ -1,0 +1,31 @@
+{
+  "engine": "Cocos2d-x",
+  "source_project_found_in_apk": false,
+  "native_libraries": [
+    {
+      "path": "lib/arm64-v8a/libMyGame.so",
+      "elf_class": "ELF64",
+      "machine": "AArch64",
+      "bytes": 12114376
+    },
+    {
+      "path": "lib/armeabi-v7a/libMyGame.so",
+      "elf_class": "ELF32",
+      "machine": "ARM",
+      "bytes": 8692092
+    }
+  ],
+  "observed_cocos2d_label_symbols": [
+    "cocos2d::Label::createWithSystemFont",
+    "cocos2d::Label::createWithTTF",
+    "cocos2d::Label::createWithBMFont",
+    "cocos2d::Label::setString",
+    "cocos2d::Label::setAlignment",
+    "cocos2d::Application::getCurrentLanguage",
+    "cocos2d::Application::getCurrentLanguageCode"
+  ],
+  "interpretation": "Engine label and current-language APIs are present in exported symbols. This does not establish that game-level strings pass through a replaceable localization layer, nor does it recover the original C++ source.",
+  "runtime_patch_or_native_rebuild": "NOT_RUN",
+  "runtime_text_translation": "NOT_IMPLEMENTED",
+  "font_files_packaged": false
+}
