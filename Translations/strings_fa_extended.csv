@@ -1,51 +1,130 @@
-﻿original_native_string,persian_reference,status
-Please check your internet connection,اتصال اینترنت را بررسی کن,reference_only_not_applied_to_runtime
-Warning,هشدار,reference_only_not_applied_to_runtime
+original,persian,status
+TO UNLOCK,برای بازکردن,reference_only_not_applied_to_runtime
+New Ball Challenge %i,چالش توپ جدید %i,reference_only_not_applied_to_runtime
+FORTUNE BALL,توپ شانس,reference_only_not_applied_to_runtime
+COLLECT CHALLENGE,چالش جمع‌آوری,reference_only_not_applied_to_runtime
+SECRET BALL UNLOCKED!,توپ مخفی باز شد!,reference_only_not_applied_to_runtime
+High score %i,رکورد %i,reference_only_not_applied_to_runtime
+Score with bounce x%i,امتیاز با پرش ×%i,reference_only_not_applied_to_runtime
+Score with multi-bounce x%i,امتیاز با چند پرش ×%i,reference_only_not_applied_to_runtime
+Score %i perfects in a row,%i پرتاب بی‌نقص پیاپی,reference_only_not_applied_to_runtime
+Continue the game x%i,ادامهٔ بازی ×%i,reference_only_not_applied_to_runtime
+Play the game tomorrow,فردا بازی کن,reference_only_not_applied_to_runtime
+Play the game %i days,%i روز بازی کن,reference_only_not_applied_to_runtime
+Play a game x %i,%i بار بازی کن,reference_only_not_applied_to_runtime
+Score %i perfect shots,%i پرتاب بی‌نقص ثبت کن,reference_only_not_applied_to_runtime
+Perfect double-bounce,دو پرش بی‌نقص,reference_only_not_applied_to_runtime
+CLEAN BOUNCES,پرش‌های تمیز,reference_only_not_applied_to_runtime
+BOUNCE STREAK,زنجیرهٔ پرش,reference_only_not_applied_to_runtime
+MERCY FOR PINATA,به پیناتا رحم کن,reference_only_not_applied_to_runtime
+Throw into same hoop %i times,%i بار در یک حلقه پرتاب کن,reference_only_not_applied_to_runtime
+BACK AND FORTH,رفت‌وبرگشت,reference_only_not_applied_to_runtime
+BIG SPENDER,خرج‌کنندهٔ بزرگ,reference_only_not_applied_to_runtime
+Score with eagle ball,با توپ عقاب امتیاز بگیر,reference_only_not_applied_to_runtime
+TRYING THE EAGLE,آزمایش عقاب,reference_only_not_applied_to_runtime
+No score after continue,پس از ادامه امتیازی ثبت نکن,reference_only_not_applied_to_runtime
+ALL FOR NOTHING,همه‌چیز برای هیچ,reference_only_not_applied_to_runtime
+EFFICIENT EARNER,درآمدزای کارآمد,reference_only_not_applied_to_runtime
+Score with %i different balls,با %i توپ متفاوت امتیاز بگیر,reference_only_not_applied_to_runtime
+PLAY LIKE CHAMELEON,مثل آفتاب‌پرست بازی کن,reference_only_not_applied_to_runtime
+FROM DAWN TILL DUSK,از سپیده تا غروب,reference_only_not_applied_to_runtime
+Miss %i times on first hoop,در حلقهٔ اول %i بار خطا کن,reference_only_not_applied_to_runtime
+Reach +%i perfect in cloudy theme,در تم ابری به +%i پرتاب بی‌نقص برس,reference_only_not_applied_to_runtime
+FIRE IN CLOUDS,آتش در ابرها,reference_only_not_applied_to_runtime
+POOR PENCIL,مداد بیچاره,reference_only_not_applied_to_runtime
+MEDIEVAL BUMP,برخورد قرون‌وسطایی,reference_only_not_applied_to_runtime
+Miss first hoop %i times in circus theme,در تم سیرک، حلقهٔ اول را %i بار از دست بده,reference_only_not_applied_to_runtime
+TOTAL CLOWN,دلقک تمام‌عیار,reference_only_not_applied_to_runtime
+Reach new high score in neon theme,در تم نئون رکورد تازه ثبت کن,reference_only_not_applied_to_runtime
+PURPLE BEST,بهترینِ بنفش,reference_only_not_applied_to_runtime
+Throw the star ball %i times,توپ ستاره‌ای را %i بار پرتاب کن,reference_only_not_applied_to_runtime
+COIN PLAY,بازی با سکه,reference_only_not_applied_to_runtime
+Play with christmas theme %i times,با تم کریسمس %i بار بازی کن,reference_only_not_applied_to_runtime
+HOLIDAY SPIRIT,حال‌وهوای تعطیلات,reference_only_not_applied_to_runtime
+Score last hoop after the buzzer,پس از صدای پایان، در حلقهٔ آخر امتیاز بگیر,reference_only_not_applied_to_runtime
+BUZZER BEATER,امتیاز در لحظهٔ آخر,reference_only_not_applied_to_runtime
+Score exactly 18.,دقیقاً ۱۸ امتیاز بگیر.,reference_only_not_applied_to_runtime
+NEW YEAR SCORE,امتیاز سال نو,reference_only_not_applied_to_runtime
+ALL CHALLENGES,همهٔ چالش‌ها,reference_only_not_applied_to_runtime
+NO AIM,بدون نشانه‌گیری,reference_only_not_applied_to_runtime
+NEEDS A KEY,به یک کلید نیاز دارد,reference_only_not_applied_to_runtime
+COMPLETE %i MORE CHALLENGES,%i چالش دیگر را کامل کن,reference_only_not_applied_to_runtime
+CHALLENGE BALL UNLOCKED!,توپ چالشی باز شد!,reference_only_not_applied_to_runtime
+THEME TOKENS RECEIVED!,نشان‌های تم دریافت شد!,reference_only_not_applied_to_runtime
+CHALLENGE %i FAILED,چالش %i ناموفق بود,reference_only_not_applied_to_runtime
+"%i/%i score, %i %s left",%i/%i امتیاز، %i %s باقی مانده,reference_only_not_applied_to_runtime
+"Score done, %i %s left",امتیاز ثبت شد، %i %s باقی مانده,reference_only_not_applied_to_runtime
+Not enough score %i/%i,امتیاز کافی نیست: %i/%i,reference_only_not_applied_to_runtime
+CHALLENGE %i,چالش %i,reference_only_not_applied_to_runtime
+Score %i hoops,در %i حلقه امتیاز بگیر,reference_only_not_applied_to_runtime
+Complete with score %i,با امتیاز %i کامل کن,reference_only_not_applied_to_runtime
+PROGRESS: %i/%i,پیشرفت: %i/%i,reference_only_not_applied_to_runtime
+MORE COMING,موارد بیشتری در راه است,reference_only_not_applied_to_runtime
+CHALLENGE 1,چالش ۱,reference_only_not_applied_to_runtime
+NO THANKS,نه، ممنون,reference_only_not_applied_to_runtime
+NO BALLS LEFT,توپی باقی نمانده,reference_only_not_applied_to_runtime
+NEXT CHALLENGE,چالش بعدی,reference_only_not_applied_to_runtime
+QUIT THE GAME?,از بازی خارج می‌شوی؟,reference_only_not_applied_to_runtime
+A CHANCE,یک فرصت,reference_only_not_applied_to_runtime
+TO WIN IN,برای برنده‌شدن در,reference_only_not_applied_to_runtime
+FORTUNE WHEEL,گردونهٔ شانس,reference_only_not_applied_to_runtime
+SPIN NOW!,همین حالا بچرخان!,reference_only_not_applied_to_runtime
+=GET TOKENS!,نشان دریافت کن!,reference_only_not_applied_to_runtime
+GET ONE MORE?,یکی دیگر بگیر؟,reference_only_not_applied_to_runtime
+Smash new pinata!,پیناتای تازه را بشکن!,reference_only_not_applied_to_runtime
+PERFECT x%i,بی‌نقص ×%i,reference_only_not_applied_to_runtime
+BOUNCE x%i,پرش ×%i,reference_only_not_applied_to_runtime
 NEW BEST!,رکورد تازه!,reference_only_not_applied_to_runtime
-PURCHASED,خریداری‌شده,reference_only_not_applied_to_runtime
-Please try again later,بعداً دوباره تلاش کن,reference_only_not_applied_to_runtime
-Purchase failed,خرید ناموفق بود,reference_only_not_applied_to_runtime
-In-App purchases restored,خریدهای درون‌برنامه‌ای بازیابی شدند,reference_only_not_applied_to_runtime
-Restored successfully,با موفقیت بازیابی شد,reference_only_not_applied_to_runtime
-Legal documentation,اسناد حقوقی,reference_only_not_applied_to_runtime
-Show Legal Popup,نمایش پنجرهٔ حقوقی,reference_only_not_applied_to_runtime
-Oops!,اوه!,reference_only_not_applied_to_runtime
-Check your connection and try again!,اتصال اینترنت را بررسی کن و دوباره تلاش کن!,reference_only_not_applied_to_runtime
-"To access further functionalities, you need to be connected to the internet",برای دسترسی به امکانات بیشتر، باید به اینترنت متصل باشی,reference_only_not_applied_to_runtime
-Retry,تلاش دوباره,reference_only_not_applied_to_runtime
-ALL DONE!,همه‌چیز انجام شد!,reference_only_not_applied_to_runtime
-CUSTOMIZE,شخصی‌سازی,reference_only_not_applied_to_runtime
-start,شروع,reference_only_not_applied_to_runtime
-TUTORIAL,آموزش,reference_only_not_applied_to_runtime
-NEW BALL,توپ جدید,reference_only_not_applied_to_runtime
-PROCESSING...,در حال پردازش...,reference_only_not_applied_to_runtime
-SOUNDS,صداها,reference_only_not_applied_to_runtime
-MUSIC,موسیقی,reference_only_not_applied_to_runtime
-NO ADS,بدون تبلیغات,reference_only_not_applied_to_runtime
-VIBRATION,لرزش,reference_only_not_applied_to_runtime
-NIGHT MODE,حالت شب,reference_only_not_applied_to_runtime
-turn_on,روشن‌کردن,reference_only_not_applied_to_runtime
-turn_off,خاموش‌کردن,reference_only_not_applied_to_runtime
-PLAY MORE,بازی‌های بیشتر,reference_only_not_applied_to_runtime
-GAMES!,بازی‌ها!,reference_only_not_applied_to_runtime
-CAN YOU BEAT ME?,می‌توانی رکوردم را بزنی؟,reference_only_not_applied_to_runtime
-VIDEO BALLS,توپ‌های ویدیویی,reference_only_not_applied_to_runtime
-MISSION BALLS,توپ‌های مأموریتی,reference_only_not_applied_to_runtime
-CHALLENGE BALLS,توپ‌های چالشی,reference_only_not_applied_to_runtime
-SECRET BALLS,توپ‌های مخفی,reference_only_not_applied_to_runtime
-FORTUNE BALLS,توپ‌های شانسی,reference_only_not_applied_to_runtime
-SEASONS,فصل‌ها,reference_only_not_applied_to_runtime
-FOLLOW,دنبال‌کردن,reference_only_not_applied_to_runtime
-BALLS,توپ‌ها,reference_only_not_applied_to_runtime
-THEMES,تم‌ها,reference_only_not_applied_to_runtime
-%i DAY LEFT,%i روز باقی‌مانده,reference_only_not_applied_to_runtime
-%i DAYS LEFT,%i روز باقی‌مانده,reference_only_not_applied_to_runtime
-%i MIN,%i دقیقه,reference_only_not_applied_to_runtime
-x%i STAR,×%i ستاره,reference_only_not_applied_to_runtime
-MULTIPLIER,ضریب,reference_only_not_applied_to_runtime
-STAR SHOP,فروشگاه ستاره‌ها,reference_only_not_applied_to_runtime
-Watch videos,تماشای ویدیوها,reference_only_not_applied_to_runtime
+FREE GIFT IN 16:02:11,جایزهٔ رایگان در ۱۶:۰۲:۱۱,reference_only_not_applied_to_runtime
+FREE GIFT!,جایزهٔ رایگان!,reference_only_not_applied_to_runtime
+FREE GIFT IN %s,جایزهٔ رایگان در %s,reference_only_not_applied_to_runtime
 BEST SCORE,بهترین امتیاز,reference_only_not_applied_to_runtime
 0/10 HOOPS,۰/۱۰ حلقه,reference_only_not_applied_to_runtime
 %i/%i HOOPS,%i/%i حلقه,reference_only_not_applied_to_runtime
-NAME X,نام بازیکن,reference_only_not_applied_to_runtime
+ALL DONE!,همه‌چیز انجام شد!,reference_only_not_applied_to_runtime
+NEW BALL,توپ جدید,reference_only_not_applied_to_runtime
+NO ADS,بدون تبلیغ,reference_only_not_applied_to_runtime
+NIGHT MODE,حالت شب,reference_only_not_applied_to_runtime
+PLAY MORE,بیشتر بازی کن,reference_only_not_applied_to_runtime
+CAN YOU BEAT ME?,می‌توانی رکوردم را بزنی؟,reference_only_not_applied_to_runtime
+VIDEO BALLS,توپ‌های ویدیویی,reference_only_not_applied_to_runtime
+MISSION BALLS,توپ‌های مأموریت,reference_only_not_applied_to_runtime
+CHALLENGE BALLS,توپ‌های چالشی,reference_only_not_applied_to_runtime
+SECRET BALLS,توپ‌های مخفی,reference_only_not_applied_to_runtime
+FORTUNE BALLS,توپ‌های شانسی,reference_only_not_applied_to_runtime
+%i DAY LEFT,%i روز باقی مانده,reference_only_not_applied_to_runtime
+%i DAYS LEFT,%i روز باقی مانده,reference_only_not_applied_to_runtime
+%i MIN,%i دقیقه,reference_only_not_applied_to_runtime
+x%i STAR,×%i ستاره,reference_only_not_applied_to_runtime
+STAR SHOP,فروشگاه ستاره‌ها,reference_only_not_applied_to_runtime
+Watch videos,ویدیوها را تماشا کن,reference_only_not_applied_to_runtime
+"Time is up, %i %s left",زمان تمام شد؛ %i %s باقی مانده,reference_only_not_applied_to_runtime
+"%i/%i tokens, %i %s left",%i/%i نشان، %i %s باقی مانده,reference_only_not_applied_to_runtime
+"Tokens done, %i %s left",نشان‌ها ثبت شد؛ %i %s باقی مانده,reference_only_not_applied_to_runtime
+Not enough tokens %i/%i,نشان کافی نیست: %i/%i,reference_only_not_applied_to_runtime
+Collect all tokens,همهٔ نشان‌ها را جمع کن,reference_only_not_applied_to_runtime
+%i points scored,%i امتیاز ثبت شد,reference_only_not_applied_to_runtime
+I've just scored %i in %s game! %s Can you beat me!,همین حالا %i امتیاز در بازی %s گرفتم! %s می‌توانی رکوردم را بزنی؟,reference_only_not_applied_to_runtime
+GIVE UP,انصراف,reference_only_not_applied_to_runtime
+SHARE,اشتراک‌گذاری,reference_only_not_applied_to_runtime
+-20 MIN,۲۰ دقیقه کمتر,reference_only_not_applied_to_runtime
+CONTINUE,ادامه,reference_only_not_applied_to_runtime
+DRAG IT!,بکشش!,reference_only_not_applied_to_runtime
+NO,خیر,reference_only_not_applied_to_runtime
+YES,بله,reference_only_not_applied_to_runtime
+EQUIP,تجهیز,reference_only_not_applied_to_runtime
+NEW!,جدید!,reference_only_not_applied_to_runtime
+OK,تأیید,reference_only_not_applied_to_runtime
+TRY,امتحان,reference_only_not_applied_to_runtime
+GET IT!,دریافت کن,reference_only_not_applied_to_runtime
+FREE SPIN!,چرخش رایگان!,reference_only_not_applied_to_runtime
+SPIN THE WHEEL,چرخاندن گردونه,reference_only_not_applied_to_runtime
+ON,روشن,reference_only_not_applied_to_runtime
+OFF,خاموش,reference_only_not_applied_to_runtime
+PURCHASED,خریداری‌شده,reference_only_not_applied_to_runtime
+RESTORE PURCHASES,بازیابی خریدها,reference_only_not_applied_to_runtime
+LEADERBOARDS,جدول رتبه‌بندی,reference_only_not_applied_to_runtime
+MAIN MENU,منوی اصلی,reference_only_not_applied_to_runtime
+RESUME,ادامه,reference_only_not_applied_to_runtime
+50 SPIN!,۵۰ چرخش!,reference_only_not_applied_to_runtime
+CUSTOMIZE,شخصی‌سازی,reference_only_not_applied_to_runtime
