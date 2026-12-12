@@ -1,0 +1,155 @@
+name: Build Persian APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "HTTPS direct download URL of the authorized source APK"
+        required: true
+        type: string
+      patch_zip_url:
+        description: "HTTPS direct download URL of a ZIP containing the Persian PNG assets"
+        required: true
+        type: string
+      release_tag:
+        description: "Optional release tag, e.g. persian-build-1.0 (leave empty for artifact only)"
+        required: false
+        type: string
+  push:
+    branches:
+      - "infra/github-actions-apk-builder"
+    paths:
+      - ".github/workflows/build-persian-apk.yml"
+      - "Patch/**"
+      - "docs/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: persian-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Validate inputs
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+          PATCH_URL: ${{ inputs.patch_zip_url }}
+        run: |
+          set -euo pipefail
+          [[ "$APK_URL" == https://* ]] || { echo "APK URL must use HTTPS"; exit 2; }
+          [[ "$PATCH_URL" == https://* ]] || { echo "Patch ZIP URL must use HTTPS"; exit 2; }
+
+      - name: Download source APK and patch ZIP
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+          PATCH_URL: ${{ inputs.patch_zip_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/source work/patch
+          curl --fail --location --retry 4 --retry-all-errors --connect-timeout 30 "$APK_URL" -o work/source/source.apk
+          curl --fail --location --retry 4 --retry-all-errors --connect-timeout 30 "$PATCH_URL" -o work/patch/patch.zip
+          file work/source/source.apk work/patch/patch.zip
+          unzip -t work/patch/patch.zip
+
+      - name: Extract patch bundle safely
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          root = Path("work/patch/extracted").resolve()
+          root.mkdir(parents=True, exist_ok=True)
+          with ZipFile("work/patch/patch.zip") as z:
+              for item in z.infolist():
+                  target = (root / item.filename).resolve()
+                  if root not in target.parents and target != root:
+                      raise SystemExit(f"Unsafe ZIP path: {item.filename}")
+              z.extractall(root)
+          print("Patch bundle extracted safely")
+          PY
+
+      - name: Locate assets and apply verified PNG patch
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          ASSET_DIR="$(find work/patch/extracted -type d -name assets -print -quit)"
+          if [[ -z "$ASSET_DIR" ]]; then
+            echo "No directory named assets was found in the patch ZIP."
+            echo "The ZIP must contain an assets/ tree whose paths match APK entries."
+            exit 3
+          fi
+          python Patch/apply_asset_patch.py --input work/source/source.apk --output work/DunkShot_Persian_unsigned.apk --assets "$ASSET_DIR"
+
+      - name: Install Android build tools
+        if: github.event_name == 'workflow_dispatch'
+        uses: android-actions/setup-android@v3
+
+      - name: Align APK
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          sdkmanager "build-tools;35.0.0"
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          "$BT/zipalign" -f -p 4 work/DunkShot_Persian_unsigned.apk work/DunkShot_Persian_aligned.apk
+          "$BT/zipalign" -c -v 4 work/DunkShot_Persian_aligned.apk
+
+      - name: Sign APK when signing secrets are configured
+        if: github.event_name == 'workflow_dispatch' && secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_PASSWORD != ''
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.keystore" --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD --out work/DunkShot_Persian_signed.apk work/DunkShot_Persian_aligned.apk
+          "$BT/apksigner" verify --verbose --print-certs work/DunkShot_Persian_signed.apk
+
+      - name: Select final APK
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          if [[ -f work/DunkShot_Persian_signed.apk ]]; then
+            cp work/DunkShot_Persian_signed.apk work/DunkShot_Persian_FINAL.apk
+            echo "APK_SIGNING=SIGNED" >> "$GITHUB_ENV"
+          else
+            cp work/DunkShot_Persian_aligned.apk work/DunkShot_Persian_FINAL.apk
+            echo "APK_SIGNING=UNSIGNED" >> "$GITHUB_ENV"
+          fi
+          sha256sum work/DunkShot_Persian_FINAL.apk | tee work/SHA256SUMS.txt
+
+      - name: Upload APK artifact
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: DunkShot-Persian-${{ github.run_number }}
+          path: |
+            work/DunkShot_Persian_FINAL.apk
+            work/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish optional GitHub Release
+        if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" work/DunkShot_Persian_FINAL.apk work/SHA256SUMS.txt --clobber
+          else
+            gh release create "$RELEASE_TAG" work/DunkShot_Persian_FINAL.apk work/SHA256SUMS.txt --title "$RELEASE_TAG" --notes "Automated Persian asset-patched APK. Signing status: $APK_SIGNING" --prerelease
+          fi
