@@ -122,13 +122,18 @@ jobs:
 
       - name: Install Android build tools
         if: github.event_name == 'workflow_dispatch'
-        uses: android-actions/setup-android@v3
-
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$SDKMANAGER" ]]; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          fi
+          "$SDKMANAGER" --install "build-tools;35.0.0"
       - name: Align APK
         if: github.event_name == 'workflow_dispatch'
         run: |
           set -euo pipefail
-          sdkmanager "build-tools;35.0.0"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;35.0.0"
           BT="$ANDROID_HOME/build-tools/35.0.0"
           "$BT/zipalign" -f -p 4 work/DunkShot_Persian_unsigned.apk work/DunkShot_Persian_aligned.apk
           "$BT/zipalign" -c -v 4 work/DunkShot_Persian_aligned.apk
