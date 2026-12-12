@@ -1,0 +1,57 @@
+name: Build Persian asset-patched APK
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: HTTPS direct-download URL for the authorized base APK
+        required: true
+        type: string
+      patch_zip_url:
+        description: HTTPS direct-download URL for the Persian patch ZIP
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download inputs
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+          PATCH_URL: ${{ inputs.patch_zip_url }}
+        run: |
+          python - <<'PY'
+          import os, urllib.request
+          for key, out in (("APK_URL","base.apk"),("PATCH_URL","patch.zip")):
+              url=os.environ[key]
+              if not url.startswith("https://"):
+                  raise SystemExit(f"{key} must use HTTPS")
+              req=urllib.request.Request(url,headers={"User-Agent":"DunkShot-Persian-Build/1.0"})
+              with urllib.request.urlopen(req,timeout=60) as r, open(out,"wb") as f:
+                  total=0
+                  while True:
+                      b=r.read(1024*1024)
+                      if not b: break
+                      total+=len(b)
+                      if total>250*1024*1024: raise SystemExit("Input exceeds 250 MiB limit")
+                      f.write(b)
+              if not os.path.getsize(out): raise SystemExit(f"Empty download: {out}")
+          PY
+      - name: Extract patch and apply image replacements
+        run: |
+          mkdir patch
+          python -m zipfile -e patch.zip patch
+          SCRIPT=$(find patch -name apply_asset_patch.py -print -quit)
+          ASSETS=$(dirname "$SCRIPT")/assets
+          test -n "$SCRIPT" && test -d "$ASSETS"
+          python "$SCRIPT" --input base.apk --output DunkShot_Persian_UI_unsigned.apk --assets "$ASSETS"
+      - name: Upload unsigned APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DunkShot-Persian-UI-unsigned
+          path: DunkShot_Persian_UI_unsigned.apk
+          if-no-files-found: error
+          retention-days: 14
