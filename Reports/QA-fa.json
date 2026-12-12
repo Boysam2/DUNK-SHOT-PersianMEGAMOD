@@ -1,0 +1,22 @@
+{
+  "source_archive_crc": "PASS",
+  "apk_metadata_inspection": "PASS",
+  "replacement_png_validation": "PASS",
+  "dimensions_preserved": "PASS",
+  "unique_image_assets": 35,
+  "replacement_file_count": 105,
+  "translation_reference_count": 106,
+  "extended_native_ui_candidates_added": 50,
+  "merged_unique_translation_reference_count": 135,
+  "native_string_inventory_entries": 66,
+  "unsigned_repacked_apk": "PASS",
+  "unsigned_apk_archive_crc": "PASS",
+  "unsigned_apk_contains_all_105_replacements": "PASS",
+  "native_code_rebuilt": "NOT RUN",
+  "apk_signed": "NOT RUN",
+  "runtime_device_test": "NOT RUN",
+  "complete_persian_runtime_localization": "BLOCKED",
+  "infinite_inventory_mod": "NOT IMPLEMENTED",
+  "digital_apk_signing": "BLOCKED_NEEDS_PRIVATE_KEYSTORE",
+  "complete_runtime_localization": "BLOCKED_NEEDS_SOURCE_AND_RUNTIME_TEXT_RENDERER"
+}
